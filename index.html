@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Talent Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ultimate Talent & Fun Platform</h1>
+</header>
+
+<main>
+<!-- Mobile Number Login -->
+<section id="mobile-section">
+  <h2>Enter Your Mobile Number</h2>
+  <input type="text" id="mobileInput" placeholder="Mobile Number">
+  <button onclick="joinPlatform()">Join</button>
+</section>
+
+<!-- Category Selection -->
+<section id="categories-section" style="display:none;">
+  <h2>Select Category</h2>
+  <button onclick="selectCategory('Talent')">Talent</button>
+  <button onclick="selectCategory('Gaming')">Gaming</button>
+  <button onclick="selectCategory('Study')">Study/Quiz</button>
+  <button onclick="selectCategory('Meme')">Meme/Fun</button>
+  <button onclick="selectCategory('Fitness')">Fitness</button>
+  <button onclick="selectCategory('Cooking')">Cooking</button>
+  <button onclick="selectCategory('Art')">Art & Drawing</button>
+  <button onclick="selectCategory('Music')">Music / Dance</button>
+  <button onclick="selectCategory('Tech')">Tech / Coding</button>
+  <button onclick="selectCategory('Photography')">Photography</button>
+  <button onclick="selectCategory('Fashion')">Fashion / Style</button>
+  <button onclick="selectCategory('Writing')">Story / Poetry</button>
+</section>
+
+<!-- Contest Section -->
+<section id="contest-section" style="display:none;">
+  <h2 id="categoryTitle"></h2>
+
+  <!-- Entry Fee -->
+  <h3>Select Entry Fee</h3>
+  <select id="entryFeeSelect">
+    <option value="10">₹10</option>
+    <option value="20">₹20</option>
+    <option value="30">₹30</option>
+    <option value="40">₹40</option>
+    <option value="50">₹50</option>
+    <option value="60">₹60</option>
+    <option value="70">₹70</option>
+    <option value="80">₹80</option>
+    <option value="90">₹90</option>
+    <option value="100">₹100</option>
+  </select>
+
+  <button onclick="payEntryRazorpay()">Pay via Razorpay</button>
+  <button onclick="payEntryUPI()">Pay via UPI</button>
+
+  <!-- Submission -->
+  <h3>Upload Submission</h3>
+  <input type="file" id="submissionUpload">
+  <button onclick="submitEntry()">Submit</button>
+
+  <!-- Voting -->
+  <h3>Vote for Participants</h3>
+  <div id="participants"></div>
+  <button onclick="buyVote()">Buy Vote</button>
+
+  <!-- Free Rewards -->
+  <h3>Free Rewards 🎁</h3>
+  <button onclick="claimDailyCoins()">Claim Daily Coins</button>
+  <button onclick="openMysteryBox()">Open Mystery Box</button>
+  <button onclick="spinWheel()">Spin Lucky Wheel</button>
+  <button onclick="claimTrialEntry()">Claim Free Trial Entry</button>
+
+  <h3>Your Coins: <span id="coinCount">0</span></h3>
+  <button onclick="buyFeaturedSlot()">Buy Featured Slot</button>
+  <button onclick="buyVIP()">Subscribe VIP</button>
+
+  <h3>Leaderboard</h3>
+  <div id="leaderboard"></div>
+</section>
+</main>
+
+<canvas id="confetti-canvas"></canvas>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
